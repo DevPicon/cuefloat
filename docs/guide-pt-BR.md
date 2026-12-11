@@ -35,6 +35,8 @@ Pressione **⌘,** para abrir **CueFloat → Configurações…** e confira se *
 | --- | --- |
 | ![Notas LUNA-47 visíveis sobre a mesa do Mac](images/meet-full-screen-presenter.png) | ![TextEdit e site ao fundo na tela compartilhada recebida pelo celular](images/meet-full-screen-participant.png) |
 
-**Uma janela.** Quando o apresentador compartilhou apenas o TextEdit, o participante viu “Single window test” e **ORBIT-24**. A captura mostra a janela selecionada, sem o roteiro nem os controles. Antes de apresentar com outra configuração, compartilhe uma frase de teste e confira em outro dispositivo o que o público recebe.
+**Uma janela.** Quando o apresentador compartilhou apenas o TextEdit, o participante viu “Single window test” e **ORBIT-24**. A captura mostra a janela selecionada, sem o roteiro nem os controles.
 
 ![TextEdit com ORBIT-24 no celular do participante](images/meet-window-participant.png)
+
+**Outros apps.** O leitor também ficou oculto no Microsoft Teams, no OBS 32.1.2 e no Riverside. Antes de apresentar com outra configuração, compartilhe uma frase de teste e confira em outro dispositivo o que o público recebe.

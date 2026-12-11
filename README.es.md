@@ -10,7 +10,7 @@ CueFloat es un teleprompter flotante para macOS escrito en Rust. Lee tus notas c
 
 ![Prueba en Google Meet a pantalla completa. Las notas de CueFloat aparecen en el Mac del presentador. La vista previa de Meet y el teléfono del invitado muestran el escritorio compartido sin las notas.](docs/images/cuefloat-hero-es.webp)
 
-- **Probado en Google Meet con Chrome.** Con la protección activada, el participante vio el escritorio sin el lector cuando se compartió la pantalla completa y solo la ventana de TextEdit cuando se compartió esa ventana. Queda pendiente probar el modo de compartir una pestaña.
+- **Probado en Google Meet, Microsoft Teams, OBS y Riverside.** Con la protección activada, el lector quedó fuera de lo que cada app compartió o grabó. En Google Meet con Chrome, el participante vio el escritorio sin el lector cuando se compartió la pantalla completa y solo la ventana de TextEdit cuando se compartió esa ventana. Queda pendiente probar el modo de compartir una pestaña en Meet.
 - **Local y privado.** Sin acceso a la red, sin telemetría y sin cuenta. Tu guion vive en memoria durante la sesión.
 - **Entiende Markdown.** Títulos, énfasis, listas, enlaces, código y tablas. Las tablas HTML pegadas desde el portapapeles se convierten a Markdown.
 - **Disponible en inglés, español y portugués de Brasil.**
@@ -49,9 +49,9 @@ Con **Proteger el guion al compartir** activado (el valor por defecto), CueFloat
 | Google Meet (Chrome) | Una ventana | ✅ Oculto | Misma prueba, compartiendo solo TextEdit |
 | Google Meet (Chrome) | Pestaña | ⏳ Pendiente | |
 | Class | Pantalla completa | ✅ Reportado oculto | Reportado por un presentador, sin capturas |
-| OBS | Captura de ventana o pantalla | ⏳ Pendiente | |
-| Microsoft Teams | Ventana o pantalla completa | ⏳ Pendiente | |
-| Riverside | Grabación de pantalla del navegador | ⏳ Pendiente | |
+| OBS 32.1.2 | Captura de ventana o pantalla | ✅ Oculto | Confirmado el 11 dic 2026 |
+| Microsoft Teams | Ventana o pantalla completa | ✅ Oculto | Confirmado el 11 dic 2026 |
+| Riverside | Grabación de pantalla del navegador | ✅ Oculto | Confirmado el 11 dic 2026 |
 
 Para probar una app, ejecuta CueFloat con `--test-content-protection` (consulta [Desarrollo](#desarrollo)), comparte la pantalla y revisa el resultado en un segundo dispositivo. Los resultados de las apps pendientes son bienvenidos como [issues](https://github.com/DevPicon/cuefloat/issues). Indica la versión de la app, el modo de compartir y tu versión de macOS.
 

@@ -10,7 +10,7 @@ CueFloat is a floating teleprompter for macOS, written in Rust. Keep your notes 
 
 ![Full-screen Google Meet test. CueFloat notes appear on the presenter’s Mac. The Meet preview and the guest’s phone show the shared desktop without the notes.](docs/images/cuefloat-hero-en.webp)
 
-- **Tested in Google Meet on Chrome.** With protection enabled, the participant saw the desktop without the reader during full-screen sharing and only the TextEdit window during single-window sharing. Tab sharing is untested.
+- **Tested in Google Meet, Microsoft Teams, OBS, and Riverside.** With protection enabled, the reader stayed out of what each app shared or recorded. In Google Meet on Chrome, the participant saw the desktop without the reader during full-screen sharing and only the TextEdit window during single-window sharing. Meet tab sharing is untested.
 - **Local and private.** No network access, no telemetry, no account. Your script lives in memory for the session.
 - **Markdown aware.** Headings, emphasis, lists, links, code, and tables. HTML tables pasted from the clipboard are converted to Markdown.
 - **Available in English, Spanish, and Brazilian Portuguese.**
@@ -49,9 +49,9 @@ When **Protect script when sharing** is on (the default), CueFloat sends egui’
 | Google Meet (Chrome) | Single window | ✅ Hidden | Same test, sharing only TextEdit |
 | Google Meet (Chrome) | Tab | ⏳ Pending | |
 | Class | Entire screen | ✅ Reported hidden | Reported by a presenter, without captures |
-| OBS | Window / display capture | ⏳ Pending | |
-| Microsoft Teams | Window / entire screen | ⏳ Pending | |
-| Riverside | Browser screen recording | ⏳ Pending | |
+| OBS 32.1.2 | Window / display capture | ✅ Hidden | Confirmed Dec 11, 2026 |
+| Microsoft Teams | Window / entire screen | ✅ Hidden | Confirmed Dec 11, 2026 |
+| Riverside | Browser screen recording | ✅ Hidden | Confirmed Dec 11, 2026 |
 
 To test an app, run CueFloat with `--test-content-protection` (see [Development](#development)), share your screen, and check the result on a second device. Results for pending apps are welcome as [issues](https://github.com/DevPicon/cuefloat/issues). Include the app version, the sharing mode, and your macOS version.
 

@@ -35,6 +35,8 @@ Abre **CueFloat → Ajustes…** con **⌘,** y comprueba **Proteger el guion al
 | --- | --- |
 | ![El lector muestra las notas LUNA-47 sobre el escritorio](images/meet-full-screen-presenter.png) | ![El teléfono muestra el escritorio compartido con TextEdit y la web](images/meet-full-screen-participant.png) |
 
-**Una ventana.** Al compartir únicamente TextEdit, el participante vio «Single window test» y **ORBIT-24**. La captura muestra la ventana seleccionada, sin el guion ni los controles. Antes de presentar con otra configuración, comparte una frase de prueba y comprueba desde otro dispositivo qué recibe la audiencia.
+**Una ventana.** Al compartir únicamente TextEdit, el participante vio «Single window test» y **ORBIT-24**. La captura muestra la ventana seleccionada, sin el guion ni los controles.
 
 ![TextEdit con ORBIT-24 en el teléfono participante](images/meet-window-participant.png)
+
+**Otras apps.** El lector también quedó oculto en Microsoft Teams, OBS 32.1.2 y Riverside. Antes de presentar con otra configuración, comparte una frase de prueba y comprueba desde otro dispositivo qué recibe la audiencia.
