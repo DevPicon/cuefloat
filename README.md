@@ -123,6 +123,8 @@ Bug reports, compatibility results for meeting or recording apps, translation fi
 
 Because CueFloat is dual licensed (AGPL-3.0 and commercial), contributions are currently accepted through issues only. External pull requests are closed without code review. Please describe your proposed change in an issue. [Contribution guide](CONTRIBUTING.md).
 
+If CueFloat helps you, you can [support its development](https://picon.dev/en/support/) with a voluntary donation.
+
 ## License and trademarks
 
 Copyright © 2026 Armando Picón ([@devpicon](https://picon.dev/)). CueFloat is available under [AGPL-3.0](LICENSE). For proprietary distribution, contact [DevPicon](https://picon.dev/) for a written commercial license. See [licensing and attribution](NOTICE.md).
