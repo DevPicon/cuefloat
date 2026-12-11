@@ -10,7 +10,7 @@ CueFloat é um teleprompter flutuante para macOS escrito em Rust. Leia suas nota
 
 ![Teste no Google Meet em tela inteira. As notas do CueFloat aparecem no Mac do apresentador. A prévia do Meet e o celular do convidado mostram a mesa compartilhada sem as notas.](docs/images/cuefloat-hero-pt-BR.webp)
 
-- **Testado no Google Meet com o Chrome.** Com a proteção ativada, o participante viu a área de trabalho sem o leitor ao compartilharmos a tela inteira. Ao compartilharmos a janela do TextEdit, ele viu apenas essa janela. O compartilhamento de uma aba ainda precisa ser testado.
+- **Testado no Google Meet com o Chrome.** Com a proteção ativada, o participante viu a área de trabalho sem o leitor quando a tela inteira foi compartilhada e apenas a janela do TextEdit quando essa janela foi compartilhada. O compartilhamento de uma aba ainda precisa ser testado.
 - **Local e privado.** Sem acesso à rede, sem telemetria e sem conta. Seu roteiro fica na memória durante a sessão.
 - **Entende Markdown.** Títulos, ênfase, listas, links, código e tabelas. Tabelas HTML coladas da área de transferência viram Markdown.
 - **Disponível em inglês, espanhol e português do Brasil.**
@@ -72,6 +72,8 @@ cargo test --locked     # testes unitários, sem abrir janelas
 open dist/CueFloat.app
 ```
 
+As compilações locais de `macos/package.sh` usam uma assinatura ad hoc para uso local. As versões oficiais são assinadas com Developer ID e notarizadas pela Apple em uma etapa separada de distribuição.
+
 O [guia de compilação](docs/build-from-source.pt-BR.md) detalha passo a passo como verificar os requisitos e qual saída esperar.
 
 ### Testar a proteção manualmente
@@ -117,9 +119,9 @@ defaults delete dev.picon.kuromaku
 
 ## Contribuir
 
-Relatos de bugs, resultados de compatibilidade e correções de tradução são bem-vindos como [issues](https://github.com/DevPicon/cuefloat/issues).
+Relatos de bugs, resultados de compatibilidade com apps de videochamada ou gravação, correções de tradução e sugestões são bem-vindos como [issues](https://github.com/DevPicon/cuefloat/issues/new/choose).
 
-Antes de abrir um pull request, abra uma issue para discutir a mudança. O CueFloat tem licença dupla (AGPL-3.0 e comercial), então as condições de contribuição são combinadas antes de integrar o código.
+Como o CueFloat tem licença dupla (AGPL-3.0 e comercial), por enquanto as contribuições são recebidas apenas por issues. Pull requests externos são fechados sem revisão do código. Descreva a mudança proposta em uma issue. [Guia de contribuição](CONTRIBUTING.pt-BR.md).
 
 ## Licença e marcas
 

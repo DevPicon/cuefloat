@@ -10,7 +10,7 @@ CueFloat is a floating teleprompter for macOS, written in Rust. Keep your notes 
 
 ![Full-screen Google Meet test. CueFloat notes appear on the presenter’s Mac. The Meet preview and the guest’s phone show the shared desktop without the notes.](docs/images/cuefloat-hero-en.webp)
 
-- **Tested in Google Meet on Chrome.** With protection enabled, the participant saw the shared desktop without the reader when we shared the entire screen, and only TextEdit when we shared its window. Tab sharing is untested.
+- **Tested in Google Meet on Chrome.** With protection enabled, the participant saw the desktop without the reader during full-screen sharing and only the TextEdit window during single-window sharing. Tab sharing is untested.
 - **Local and private.** No network access, no telemetry, no account. Your script lives in memory for the session.
 - **Markdown aware.** Headings, emphasis, lists, links, code, and tables. HTML tables pasted from the clipboard are converted to Markdown.
 - **Available in English, Spanish, and Brazilian Portuguese.**
@@ -72,6 +72,8 @@ cargo test --locked     # unit tests, no window required
 open dist/CueFloat.app
 ```
 
+Local builds from `macos/package.sh` use an ad hoc signature for local use. Official releases are signed with Developer ID and notarized by Apple in a separate distribution step.
+
 The step-by-step [build guide](docs/build-from-source.md) covers prerequisite checks and the expected output.
 
 ### Test protection manually
@@ -117,9 +119,9 @@ defaults delete dev.picon.kuromaku
 
 ## Contributing
 
-Bug reports, compatibility results, and translation fixes are welcome as [issues](https://github.com/DevPicon/cuefloat/issues).
+Bug reports, compatibility results for meeting or recording apps, translation fixes, and suggestions are welcome as [issues](https://github.com/DevPicon/cuefloat/issues/new/choose).
 
-Before you open a pull request, open an issue to discuss the change. CueFloat is dual licensed (AGPL-3.0 and commercial), so contribution terms are agreed before code is merged.
+Because CueFloat is dual licensed (AGPL-3.0 and commercial), contributions are currently accepted through issues only. External pull requests are closed without code review. Please describe your proposed change in an issue. [Contribution guide](CONTRIBUTING.md).
 
 ## License and trademarks
 

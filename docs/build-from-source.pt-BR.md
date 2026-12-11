@@ -33,7 +33,7 @@ codesign --verify --strict dist/CueFloat.app
 open dist/CueFloat.app
 ```
 
-Os testes terminam com `test result: ok`. O script compila em modo release com as versões fixadas no `Cargo.lock`, inclui o ícone e os avisos legais e aplica uma assinatura ad hoc para uso local. O `file` indica `Mach-O 64-bit executable arm64`. A verificação da assinatura não imprime nada quando tem sucesso. Durante o desenvolvimento, `cargo run --locked` inicia o app direto pelo Terminal.
+Os testes terminam com `test result: ok`. O script compila em modo release com as versões fixadas no `Cargo.lock`, inclui o ícone e os avisos legais e aplica uma assinatura ad hoc para uso local. As versões oficiais são assinadas com Developer ID e notarizadas pela Apple em uma etapa separada de distribuição. O `file` indica `Mach-O 64-bit executable arm64`. A verificação da assinatura não imprime nada quando tem sucesso. Durante o desenvolvimento, `cargo run --locked` inicia o app direto pelo Terminal.
 
 Por padrão, abrir o CueFloat de novo traz para frente a instância que já está aberta. Para testar o pacote recém-compilado, salve qualquer roteiro que queira manter, encerre a outra instância e abra o pacote pelo caminho acima.
 
