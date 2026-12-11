@@ -1,51 +1,47 @@
-# CueFloat · Kuromaku
+# CueFloat
 
-Teleprompter local para macOS, escrito en Rust. Para probar **v0.1.0** en un Mac con Apple Silicon, sigue las [instrucciones de compilación](docs/build-from-source.md) o consulta las [notas de la release](docs/releases/v0.1.0.md).
+**English** · [Español](README.es.md) · [Português do Brasil](README.pt-BR.md)
 
-Abre `dist/CueFloat.app`, haz clic en el área de texto y pega el guion con ⌘V. Para copiar, selecciona texto en el editor y pulsa ⌘C. El guion vive en memoria durante la sesión.
+CueFloat is a local teleprompter for macOS, built with Rust. Keep your notes near the camera while you present.
 
-Al pegar con ⌘V una selección que contiene una tabla HTML, CueFloat convierte la selección a Markdown editable, incluidos los párrafos que rodean la tabla.
+![Presenter’s view of CueFloat floating over the Mac desktop (retouched photo)](docs/images/readme-banner.png)
 
-Al escribir o pegar Markdown, el editor conserva el original. **Vista previa** muestra el guion en pausa con títulos, énfasis, listas, enlaces, código y tablas Markdown con encabezados, columnas alineadas y ajuste de texto por celda. Usa la rueda o el trackpad para revisarlo. **Editar** vuelve al original y **Texto plano** permite leer las marcas literalmente. Al vaciar el editor se restablece la detección automática.
+[Download CueFloat 0.1.0 for Apple Silicon](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip) · [Release and SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [User guide](docs/guide-en.md)
 
-**CueFloat → Acerca de CueFloat** muestra la versión, los créditos de DevPicon y el enlace a la [página de CueFloat](https://picon.dev/cuefloat/).
+## Read your first script
 
-Arrastra la barra de título para colocar el lector cerca de la cámara. Ajusta su tamaño desde la esquina inferior derecha. El chevrón superior derecho contrae el guion a una línea y, al pulsarlo otra vez, restaura el tamaño anterior. La lectura sigue avanzando si estaba en marcha y conserva su posición si estaba pausada.
+Unzip the download, move **CueFloat.app** to Applications, and open it. Click the editor and paste your script with **⌘V**. Keep the original document: CueFloat holds the script in memory for the session. Select text and press **⌘C** to copy it back.
 
-Los controles están centrados abajo y pasan a la franja superior en modo de una línea. **▶ Reproducir** inicia o reanuda la lectura, **⏸ Pausar** conserva el punto actual y **■ Detener** vuelve al principio. Para modificar el guion, pausa o detén la lectura y pulsa **Editar** en la ventana expandida.
+Drag the title bar to place the reader near your camera. Drag the lower-right corner to resize it. The upper-right arrow collapses the reader to one line and restores its previous size while keeping your place.
 
-El engranaje inferior izquierdo abre los ajustes rápidos de velocidad, tamaño del texto y opacidad del fondo (0–100 %). También puedes cambiarlos en **CueFloat → Ajustes…** (⌘,), junto con el idioma, la apariencia y la protección al compartir. La ventana nativa de Ajustes sigue la apariencia de macOS por defecto. Puedes elegir Claro u Oscuro para Ajustes y la barra de título del lector. CueFloat recuerda el idioma elegido para la próxima sesión.
+- **▶ Play** starts or resumes scrolling. **⏸ Pause** holds your place. **■ Stop** returns to the beginning. The controls move to the top in one-line mode.
+- Open the gear to adjust scrolling speed, text size, and background opacity. **CueFloat → Settings…** (**⌘,**) also lets you choose the language and system, light, or dark appearance. CueFloat remembers the language you select.
+- To change a line, pause or stop, expand the window, and click **Edit**. **Preview** renders Markdown headings, emphasis, lists, links, code, and tables. **Plain text** shows the markup literally. Clearing the editor restores automatic format detection. Pasting an HTML selection containing a table converts it to editable Markdown, including the surrounding paragraphs.
 
-Por defecto, volver a abrir CueFloat trae al frente la sesión existente. Para trabajar con guiones en procesos separados, activa **Permitir varias instancias** en Ajustes y abre otra copia con `open -n dist/CueFloat.app`. Al desactivar el ajuste, las sesiones abiertas conservan sus guiones.
+Reopening CueFloat brings the existing session forward. For separate scripts, enable **Allow multiple instances** in Settings and open another instance with `open -n /Applications/CueFloat.app`. Turning this setting off preserves the scripts already open. **About CueFloat** shows the version and developer credits.
 
-## Guía de uso
+## Share your screen
 
-[Español](docs/guide-es.md) · [English](docs/guide-en.md) · [Português do Brasil](docs/guide-pt-BR.md)
+**Protect script when sharing** is on by default. Turning it off takes effect immediately. Turning it back on requires **Restart and enable**, which preserves the script and reading position.
 
-## Compartir con un solo monitor
+In Google Meet on macOS 26.5.2 with protection enabled, the participant’s phone showed the shared desktop without the notes or reader controls. When sharing only TextEdit, the participant saw the ORBIT-24 document. The guide includes the original presenter photo and participant screenshots. [See the Google Meet test](docs/guide-en.md#present-in-google-meet).
 
-Al abrir CueFloat por primera vez, la protección del guion está activa y el editor está listo para pegar texto. Puedes desactivarla o reactivarla en **CueFloat → Ajustes…** (⌘,). Desactivar la protección tiene efecto inmediato. Para reactivarla, confirma **Reiniciar y activar**. CueFloat vuelve a abrir tu guion en el mismo punto de lectura y recuerda la elección. La tabla recoge los resultados por aplicación.
+A presenter also reported that Class hid the script during a full-screen test. Meet tab sharing, OBS, Teams, and Riverside are pending verification. Check your own setup with a sample script and a second device before presenting.
 
-| Aplicación | Resultado o prueba pendiente |
-| --- | --- |
-| Meet | Pantalla completa en macOS 26.5.2 con la protección activa (11 dic 2026). En la captura del participante se ven TextEdit y el escritorio compartido. No aparecen el guion ni los controles de CueFloat. Al compartir solo TextEdit, el teléfono mostró la ventana con ORBIT-24, sin el guion ni los controles. La pestaña sigue pendiente. |
-| Class | Pantalla completa en el mismo ensayo: el presentador reportó guion oculto con protección. |
-| OBS | Reproducir una grabación de la ventana objetivo y otra de la pantalla. |
-| Teams | Revisar desde otro participante la ventana compartida y la pantalla completa. |
-| Riverside | Comprobar en la grabación de pantalla cada fuente ofrecida por el navegador. |
+## Build from source
 
-[Ver la comparación entre presentador y participante en Google Meet](docs/google-meet.md).
+On an Apple Silicon Mac with stable Rust, Cargo, and the Xcode command-line tools, run these commands from the repository root:
 
-En cada prueba, superponer el lector a la fuente, reproducir un guion identificable, cambiar el fondo y revisar tanto el texto como los controles.
+```sh
+cargo test --locked
+./macos/package.sh
+open dist/CueFloat.app
+```
 
-## Desarrollo
+The editor and window use eframe/egui in `src/main.rs`. Scrolling is implemented in `src/playback.rs`; macOS packaging lives under `macos/`. [Full build guide (Spanish)](docs/build-from-source.md).
 
-La guía [Compilar CueFloat desde el código fuente](docs/build-from-source.md) explica cómo preparar un Mac con Apple Silicon, ejecutar las pruebas, generar y abrir el paquete local y reproducir un guion.
+## License and trademarks
 
-La interfaz de ventana, edición y renderizado usa eframe/egui en `src/main.rs`. El módulo `src/playback.rs` calcula el avance a partir del tiempo transcurrido, la velocidad y los límites del texto. Se prueba sin abrir una ventana. El empaquetado de macOS está en `macos/`.
+Copyright © 2026 Armando Picón (@devpicon). CueFloat is available under [AGPL-3.0](LICENSE). Contact [DevPicon](https://picon.dev/) for a written commercial license for proprietary distribution. [Licensing and attribution](NOTICE.md).
 
-## Licencia y marcas
-
-Copyright © 2026 Armando Picón (@devpicon). CueFloat se ofrece bajo [AGPL-3.0](LICENSE) y mediante una licencia comercial por acuerdo escrito con [DevPicon](https://picon.dev/) para distribución propietaria. Consulta las [condiciones de licencia y atribución](NOTICE.md).
-
-Los forks distribuidos deben usar nombre e icono propios y mostrar **Based on CueFloat by devpicon** en su ventana About. Consulta la [política de marcas](TRADEMARKS.md) y los [avisos de terceros](THIRD_PARTY_NOTICES.md).
+Distributed forks must use their own name and icon and show **Based on CueFloat by devpicon** in their About window. [Trademark policy](TRADEMARKS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md).
