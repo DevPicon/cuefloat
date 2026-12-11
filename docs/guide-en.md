@@ -35,6 +35,8 @@ Press **⌘,** to open **CueFloat → Settings…** and check **Protect script w
 | --- | --- |
 | ![LUNA-47 speaker notes over the presenter’s desktop](images/meet-full-screen-presenter.png) | ![Shared desktop with TextEdit over the website on the participant’s phone](images/meet-full-screen-participant.png) |
 
-**One window.** When the presenter shared only TextEdit, the participant saw “Single window test” and **ORBIT-24**. The screenshot shows the selected window without the notes or reader controls. Before presenting with a different setup, share a sample line and check what reaches a second device.
+**One window.** When the presenter shared only TextEdit, the participant saw “Single window test” and **ORBIT-24**. The screenshot shows the selected window without the notes or reader controls.
 
 ![The participant’s phone showing TextEdit with ORBIT-24](images/meet-window-participant.png)
+
+**Other apps.** The reader also stayed hidden in Microsoft Teams, OBS 32.1.2, and Riverside. Before presenting with a different setup, share a sample line and check what reaches a second device.

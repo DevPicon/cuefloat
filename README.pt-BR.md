@@ -10,7 +10,7 @@ CueFloat é um teleprompter flutuante para macOS escrito em Rust. Leia suas nota
 
 ![Teste no Google Meet em tela inteira. As notas do CueFloat aparecem no Mac do apresentador. A prévia do Meet e o celular do convidado mostram a mesa compartilhada sem as notas.](docs/images/cuefloat-hero-pt-BR.webp)
 
-- **Testado no Google Meet com o Chrome.** Com a proteção ativada, o participante viu a área de trabalho sem o leitor quando a tela inteira foi compartilhada e apenas a janela do TextEdit quando essa janela foi compartilhada. O compartilhamento de uma aba ainda precisa ser testado.
+- **Testado no Google Meet, Microsoft Teams, OBS e Riverside.** Com a proteção ativada, o leitor ficou fora do que cada app compartilhou ou gravou. No Google Meet com o Chrome, o participante viu a área de trabalho sem o leitor quando a tela inteira foi compartilhada e apenas a janela do TextEdit quando essa janela foi compartilhada. O compartilhamento de uma aba no Meet ainda precisa ser testado.
 - **Local e privado.** Sem acesso à rede, sem telemetria e sem conta. Seu roteiro fica na memória durante a sessão.
 - **Entende Markdown.** Títulos, ênfase, listas, links, código e tabelas. Tabelas HTML coladas da área de transferência viram Markdown.
 - **Disponível em inglês, espanhol e português do Brasil.**
@@ -49,9 +49,9 @@ Com **Proteger o roteiro ao compartilhar** ativado (o padrão), o CueFloat envia
 | Google Meet (Chrome) | Uma janela | ✅ Oculto | Mesmo teste, compartilhando só o TextEdit |
 | Google Meet (Chrome) | Aba | ⏳ Pendente | |
 | Class | Tela inteira | ✅ Relatado oculto | Relatado por um apresentador, sem capturas |
-| OBS | Captura de janela ou tela | ⏳ Pendente | |
-| Microsoft Teams | Janela ou tela inteira | ⏳ Pendente | |
-| Riverside | Gravação de tela do navegador | ⏳ Pendente | |
+| OBS 32.1.2 | Captura de janela ou tela | ✅ Oculto | Confirmado em 11 dez 2026 |
+| Microsoft Teams | Janela ou tela inteira | ✅ Oculto | Confirmado em 11 dez 2026 |
+| Riverside | Gravação de tela do navegador | ✅ Oculto | Confirmado em 11 dez 2026 |
 
 Para testar um app, execute o CueFloat com `--test-content-protection` (veja [Desenvolvimento](#desenvolvimento)), compartilhe a tela e confira o resultado em um segundo dispositivo. Resultados dos apps pendentes são bem-vindos como [issues](https://github.com/DevPicon/cuefloat/issues). Informe a versão do app, o modo de compartilhamento e sua versão do macOS.
 
