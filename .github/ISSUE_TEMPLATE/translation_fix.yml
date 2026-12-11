@@ -1,0 +1,28 @@
+name: Translation fix
+description: Suggest a correction to a translation.
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      description: "Choose the language of the text."
+      options:
+        - "en"
+        - "es"
+        - "pt-BR"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: "Quote the text and indicate where it appears."
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed text
+      description: "Enter the suggested wording."
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+name: Suggestion
+description: Suggest an improvement to CueFloat.
+body:
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+      description: "What would you like to improve, and how would it help?"
+    validations:
+      required: true

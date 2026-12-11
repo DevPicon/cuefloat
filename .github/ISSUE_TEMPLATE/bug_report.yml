@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem with CueFloat.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: CueFloat version
+      description: "See About CueFloat."
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: "See About This Mac."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: "List the steps in order."
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: "Describe what you expected and what happened."
+    validations:
+      required: true

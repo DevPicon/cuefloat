@@ -1,0 +1,38 @@
+name: Compatibility report
+description: Report what a second device saw during a screen-sharing or recording test.
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: "Include the app name and version, and the browser version if applicable."
+    validations:
+      required: true
+  - type: input
+    id: mode
+    attributes:
+      label: Mode
+      description: "For example: entire screen, single window, browser tab, or recording."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: "Run CueFloat with --test-content-protection. On a second device, check whether the LUNA-47 marker or reader controls appeared. Describe the result."
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: "Add any test conditions and, if possible, attach a screenshot from the second device."
+    validations:
+      required: false
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: "See About This Mac."
+    validations:
+      required: true

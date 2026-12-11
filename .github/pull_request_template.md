@@ -1,0 +1,1 @@
+Thanks for your interest in CueFloat! External pull requests are closed without code review. Please describe your change in an [issue](https://github.com/DevPicon/cuefloat/issues/new/choose). See the [contribution guide](https://github.com/DevPicon/cuefloat/blob/main/CONTRIBUTING.md).
