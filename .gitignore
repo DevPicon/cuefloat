@@ -1,0 +1,22 @@
+/dist/
+/target/
+.DS_Store
+
+# Local AI assistant configuration and design experiments
+/design/antigravity/
+.agents/
+.codex/
+.claude/
+.cursor/
+.gemini/
+.antigravity/
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/agents/
+AGENTS.md
+AGENT.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.aider*
