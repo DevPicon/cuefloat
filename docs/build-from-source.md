@@ -1,25 +1,29 @@
-# Compilar CueFloat desde el código fuente
+# Build CueFloat from source
 
-Estos pasos generan una copia local de CueFloat para un Mac con Apple Silicon. Necesitas Terminal, una sesión gráfica de macOS y acceso a internet para la primera descarga de dependencias.
+**English** · [Español](build-from-source.es.md) · [Português (Brasil)](build-from-source.pt-BR.md)
 
-## Preparar el Mac
+These steps produce a local copy of CueFloat for an Apple Silicon Mac. You need Terminal, a graphical macOS session, and internet access for the first dependency download.
 
-1. Ejecuta `uname -m` en Terminal. En una sesión nativa de Apple Silicon debe mostrar `arm64`.
-2. Comprueba que `xcrun --find clang` devuelve una ruta. Si faltan las herramientas de desarrollo, ejecuta `xcode-select --install`, completa la instalación y vuelve a comprobarlo.
-3. Instala Rust estable con Cargo siguiendo las [instrucciones oficiales de Rust](https://www.rust-lang.org/tools/install). Si acabas de instalarlo, abre una Terminal nueva. Comprueba que `rustc -vV` muestra `host: aarch64-apple-darwin` y que `cargo --version` responde.
+## Prepare your Mac
 
-## Obtener el código
+1. Run `uname -m` in Terminal. A native Apple Silicon session prints `arm64`.
+2. Check that `xcrun --find clang` prints a path. If the developer tools are missing, run `xcode-select --install`, finish the installation, and check again.
+3. Install stable Rust with Cargo by following the [official Rust instructions](https://www.rust-lang.org/tools/install). If you just installed it, open a new Terminal window. Check that `rustc -vV` shows `host: aarch64-apple-darwin` and that `cargo --version` responds.
 
-Abre en Terminal la raíz de una copia nueva del código de CueFloat, donde están `Cargo.toml`, `Cargo.lock` y `macos/`. Si descargaste un archivo de código fuente, descomprímelo primero. Cuando esté publicada la etiqueta de la primera release, podrás obtener esa revisión así:
+## Get the code
+
+Clone the repository, or check out a release tag:
 
 ```sh
 git clone --branch v0.1.0 --depth 1 https://github.com/DevPicon/cuefloat.git
 cd cuefloat
 ```
 
-## Probar, empaquetar y abrir
+If you downloaded a source archive, unpack it and open Terminal in the folder that contains `Cargo.toml`, `Cargo.lock`, and `macos/`.
 
-Ejecuta estos comandos en orden. Continúa con el siguiente cuando el anterior termine correctamente.
+## Test, package, and open
+
+Run these commands in order. Continue only when the previous one succeeds.
 
 ```sh
 cargo test --locked
@@ -29,12 +33,12 @@ codesign --verify --strict dist/CueFloat.app
 open dist/CueFloat.app
 ```
 
-Las pruebas deben terminar con `test result: ok`. El script compila en modo release usando las versiones de `Cargo.lock`, incorpora el icono y los avisos legales y aplica una firma ad hoc para uso local. `file` debe indicar `Mach-O 64-bit executable arm64`. La verificación de firma termina sin salida cuando tiene éxito. Para desarrollar, `cargo run --locked` también permite iniciar la aplicación desde Terminal.
+The tests end with `test result: ok`. The script builds in release mode with the versions pinned in `Cargo.lock`, adds the icon and legal notices, and applies an ad hoc signature for local use. `file` reports `Mach-O 64-bit executable arm64`. The signature check prints nothing when it succeeds. While developing, `cargo run --locked` starts the app straight from Terminal.
 
-Si CueFloat ya está abierto, su comportamiento predeterminado es enfocar la instancia existente. Para probar el paquete recién compilado, guarda primero cualquier guion que quieras conservar, sal de la otra instancia y abre el paquete desde la ruta anterior.
+By default, opening CueFloat again focuses the instance that is already running. To try the package you just built, save any script you want to keep, quit the other instance, and open the package from the path above.
 
-## Reproducir el primer guion
+## Play your first script
 
-1. Haz clic en el editor y escribe o pega un guion con suficientes líneas para superar la altura de la ventana. Puedes numerarlas para reconocer el avance.
-2. Pulsa **▶**. Verás que el texto se desplaza y aparecen líneas posteriores.
-3. Pulsa **⏸**. Comprueba que la misma línea permanece en su sitio. Pulsa **▶** para continuar o **■** para volver al principio.
+1. Click the editor and type or paste a script long enough to overflow the window. Numbering the lines helps you follow the scroll.
+2. Press **▶**. The text scrolls and later lines appear.
+3. Press **⏸**. The same line stays in place. Press **▶** to continue or **■** to return to the beginning.

@@ -14,7 +14,7 @@ Alternatively, [download the ZIP](https://github.com/DevPicon/cuefloat/releases/
 
 Open **CueFloat.app** from Applications.
 
-If you have the source code, run `cargo test --locked` and then `./macos/package.sh` from the project root. Open the app in `dist/`. The [build guide (Spanish)](build-from-source.md) covers Rust and Xcode prerequisites.
+If you have the source code, run `cargo test --locked` and then `./macos/package.sh` from the project root. Open the app in `dist/`. The [build guide](build-from-source.md) covers Rust and Xcode prerequisites.
 
 ## Paste and read
 

@@ -14,7 +14,7 @@ Como alternativa, [descarga el ZIP](https://github.com/DevPicon/cuefloat/release
 
 Abre **CueFloat.app** desde Aplicaciones.
 
-Si partes del repositorio, sigue la [guía de compilación](build-from-source.md) para generar la app.
+Si partes del repositorio, sigue la [guía de compilación](build-from-source.es.md) para generar la app.
 
 ## Pegar y leer
 

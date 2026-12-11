@@ -1,55 +1,128 @@
 # CueFloat
 
-**English** · [Español](README.es.md) · [Português do Brasil](README.pt-BR.md)
+**English** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
-CueFloat is a local teleprompter for macOS, built with Rust. Keep your notes near the camera while you present.
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/DevPicon/cuefloat)](https://github.com/DevPicon/cuefloat/releases)
+![Platform: macOS Apple Silicon](https://img.shields.io/badge/platform-macOS%20%C2%B7%20Apple%20Silicon-lightgrey)
+
+CueFloat is a floating teleprompter for macOS, written in Rust. Keep your notes near the camera while you present.
 
 ![Full-screen Google Meet test. CueFloat notes appear on the presenter’s Mac. The Meet preview and the guest’s phone show the shared desktop without the notes.](docs/images/cuefloat-hero-en.webp)
 
-## Install with Homebrew on Apple Silicon
+- **Tested in Google Meet on Chrome.** With protection enabled, the participant saw the shared desktop without the reader when we shared the entire screen, and only TextEdit when we shared its window. Tab sharing is untested.
+- **Local and private.** No network access, no telemetry, no account. Your script lives in memory for the session.
+- **Markdown aware.** Headings, emphasis, lists, links, code, and tables. HTML tables pasted from the clipboard are converted to Markdown.
+- **Available in English, Spanish, and Brazilian Portuguese.**
+
+## Install
+
+Requires a Mac with Apple Silicon. Tested on macOS 26.5.2.
 
 ```sh
 brew install --cask devpicon/tools/cuefloat
 ```
 
-Alternatively, [download the ZIP](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip), unzip it, and move **CueFloat.app** to Applications.
+Or [download the ZIP for Apple Silicon](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip), unzip it, and move **CueFloat.app** to Applications.
 
-[Release and SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [User guide](docs/guide-en.md)
+CueFloat 0.1.0 is signed with a Developer ID Application certificate and notarized by Apple. Homebrew installs the same app as the ZIP. The [release includes the SHA-256 checksum](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0).
 
-## Read your first script
+## Use
 
-Open **CueFloat.app** from Applications. Click the editor and paste your script with **⌘V**. Keep the original document: CueFloat holds the script in memory for the session. Select text and press **⌘C** to copy it back.
+Paste your script with **⌘V**, drag the reader near your camera, and press **▶ Play**. Speed, text size, and background opacity are under the gear icon. **CueFloat → Settings…** (**⌘,**) adds language, appearance, screen-share protection, and multiple instances.
 
-Drag the title bar to place the reader near your camera. Drag the lower-right corner to resize it. The upper-right arrow collapses the reader to one line and restores its previous size while keeping your place.
+The [user guide](docs/guide-en.md) covers every control, the one-line mode, editing, and Markdown preview.
 
-- **▶ Play** starts or resumes scrolling. **⏸ Pause** holds your place. **■ Stop** returns to the beginning. The controls move to the top in one-line mode.
-- Open the gear to adjust scrolling speed, text size, and background opacity. **CueFloat → Settings…** (**⌘,**) also lets you choose the language and system, light, or dark appearance. CueFloat remembers the language you select.
-- To change a line, pause or stop, expand the window, and click **Edit**. **Preview** renders Markdown headings, emphasis, lists, links, code, and tables. **Plain text** shows the markup literally. Clearing the editor restores automatic format detection. Pasting an HTML selection containing a table converts it to editable Markdown, including the surrounding paragraphs.
+## How screen-share protection works
 
-Reopening CueFloat brings the existing session forward. For separate scripts, enable **Allow multiple instances** in Settings and open another instance with `open -n /Applications/CueFloat.app`. Turning this setting off preserves the scripts already open. **About CueFloat** shows the version and developer credits.
+When **Protect script when sharing** is on (the default), CueFloat sends egui’s `ViewportCommand::ContentProtected(true)`. On macOS this sets the window’s `NSWindow.sharingType` to `.none`, which asks the window server to leave the window out of screen captures and recordings.
 
-## Share your screen
+- **Turning it off** takes effect immediately.
+- **Turning it back on** relaunches the app in a fresh, protected process (`src/restart.rs`). The script, reading position, and playback state move to the new process over a Unix socket. If the new process fails to start, the original session stays open.
+- **It depends on the capturing app.** Every app that respects the system exclusion hides the reader. Others may not, so check your setup before you present.
 
-**Protect script when sharing** is on by default. Turning it off takes effect immediately. Turning it back on requires **Restart and enable**, which preserves the script and reading position.
+### Compatibility
 
-In Google Meet on macOS 26.5.2 with protection enabled, the participant’s phone showed the shared desktop without the notes or reader controls. When sharing only TextEdit, the participant saw the ORBIT-24 document. The guide includes the original presenter photo and participant screenshots. [See the Google Meet test](docs/guide-en.md#present-in-google-meet).
+| App | Mode | Result | Notes |
+| --- | --- | --- | --- |
+| Google Meet (Chrome) | Entire screen | ✅ Hidden | macOS 26.5.2, Dec 11, 2026. [Presenter vs. participant](docs/guide-en.md#present-in-google-meet) |
+| Google Meet (Chrome) | Single window | ✅ Hidden | Same test, sharing only TextEdit |
+| Google Meet (Chrome) | Tab | ⏳ Pending | |
+| Class | Entire screen | ✅ Reported hidden | Reported by a presenter, without captures |
+| OBS | Window / display capture | ⏳ Pending | |
+| Microsoft Teams | Window / entire screen | ⏳ Pending | |
+| Riverside | Browser screen recording | ⏳ Pending | |
 
-A presenter also reported that Class hid the script during a full-screen test. Meet tab sharing, OBS, Teams, and Riverside are pending verification. Check your own setup with a sample script and a second device before presenting.
+To test an app, run CueFloat with `--test-content-protection` (see [Development](#development)), share your screen, and check the result on a second device. Results for pending apps are welcome as [issues](https://github.com/DevPicon/cuefloat/issues). Include the app version, the sharing mode, and your macOS version.
 
-## Build from source
+## Development
 
-On an Apple Silicon Mac with stable Rust, Cargo, and the Xcode command-line tools, run these commands from the repository root:
+### Requirements
+
+- Apple Silicon Mac. Intel Macs are untested.
+- Stable Rust and Cargo.
+- Xcode command-line tools (`xcode-select --install`). `build.rs` compiles the Objective-C sources in `macos/` with `clang` and links AppKit.
+
+### Build, run, and test
 
 ```sh
-cargo test --locked
-./macos/package.sh
+cargo run --locked      # run from Terminal while you iterate
+cargo test --locked     # unit tests, no window required
+./macos/package.sh      # release build → dist/CueFloat.app, ad hoc signed
 open dist/CueFloat.app
 ```
 
-The editor and window use eframe/egui in `src/main.rs`. Scrolling is implemented in `src/playback.rs`; macOS packaging lives under `macos/`. [Full build guide (Spanish)](docs/build-from-source.md).
+The step-by-step [build guide](docs/build-from-source.md) covers prerequisite checks and the expected output.
+
+### Test protection manually
+
+```sh
+cargo run --locked -- --test-content-protection
+```
+
+This starts with protection on and a recognizable script (`LUNA-47 · CueFloat` repeated). Share your screen and confirm the marker never reaches the other side.
+
+`macos/tests/resize_drag.swift` checks resizing from the lower-right grip through the Accessibility API. Grant Accessibility access to your terminal, open a new expanded window, and run:
+
+```sh
+swift macos/tests/resize_drag.swift <pid>
+```
+
+### Project map
+
+| Path | Responsibility |
+| --- | --- |
+| `src/main.rs` | `Prompter` app state, eframe/egui window, editor, reader, and controls |
+| `src/playback.rs` | Scroll position from elapsed time, speed, and text bounds. Unit tested. |
+| `src/reader_layout.rs` | Reader text layout |
+| `src/markdown.rs` | Markdown parsing (pulldown-cmark) and fonts for the preview |
+| `src/outline.rs` | Reading styles for slide scripts pasted as plain text |
+| `src/html_paste.rs` · `macos/html_paste.m` | Converts pasted HTML tables to Markdown (htmd) |
+| `src/restart.rs` | Relaunch that turns protection back on and hands over the session |
+| `src/instances.rs` · `macos/instances.m` | Single-instance lock and focus, plus the optional multiple instances |
+| `src/preferences.rs` | Preferences stored with `defaults` |
+| `src/settings_menu.rs` · `macos/settings_menu.m` · `macos/settings_window.m` | App menu, About window, and native Settings window |
+| `src/resize_grip.rs` · `macos/resize_grip.m` | Native resize grip in the lower-right corner |
+| `src/language.rs` | UI strings in English, Spanish, and Brazilian Portuguese |
+| `macos/package.sh` · `macos/Info.plist` | App bundle, icon, legal notices, ad hoc signature |
+
+### Preferences
+
+Settings live in the `dev.picon.kuromaku` defaults domain. The bundle ID keeps the project’s original codename. To inspect or reset them:
+
+```sh
+defaults read dev.picon.kuromaku
+defaults delete dev.picon.kuromaku
+```
+
+## Contributing
+
+Bug reports, compatibility results, and translation fixes are welcome as [issues](https://github.com/DevPicon/cuefloat/issues).
+
+Before you open a pull request, open an issue to discuss the change. CueFloat is dual licensed (AGPL-3.0 and commercial), so contribution terms are agreed before code is merged.
 
 ## License and trademarks
 
-Copyright © 2026 Armando Picón (@devpicon). CueFloat is available under [AGPL-3.0](LICENSE). Contact [DevPicon](https://picon.dev/) for a written commercial license for proprietary distribution. [Licensing and attribution](NOTICE.md).
+Copyright © 2026 Armando Picón ([@devpicon](https://picon.dev/)). CueFloat is available under [AGPL-3.0](LICENSE). For proprietary distribution, contact [DevPicon](https://picon.dev/) for a written commercial license. See [licensing and attribution](NOTICE.md).
 
-Distributed forks must use their own name and icon and show **Based on CueFloat by devpicon** in their About window. [Trademark policy](TRADEMARKS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md).
+Distributed forks must use their own name and icon and show **Based on CueFloat by devpicon** in their About window. [Trademark policy](TRADEMARKS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
