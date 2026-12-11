@@ -4,7 +4,7 @@
 
 CueFloat is a local teleprompter for macOS, built with Rust. Keep your notes near the camera while you present.
 
-![Full-screen Google Meet test. CueFloat notes appear on the presenter’s Mac. The Meet preview and the guest’s phone show the shared desktop without the notes.](docs/images/readme-banner.png)
+![Full-screen Google Meet test. CueFloat notes appear on the presenter’s Mac. The Meet preview and the guest’s phone show the shared desktop without the notes.](docs/images/cuefloat-hero-en.webp)
 
 [Download CueFloat 0.1.0 for Apple Silicon](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip) · [Release and SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [User guide](docs/guide-en.md)
 
