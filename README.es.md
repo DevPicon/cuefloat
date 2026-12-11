@@ -123,6 +123,8 @@ Los reportes de errores, resultados de compatibilidad con apps de videollamada o
 
 Por la doble licencia de CueFloat (AGPL-3.0 y comercial), por ahora las contribuciones se reciben solo mediante issues. Los pull requests externos se cierran sin revisar el código. Describe el cambio propuesto en un issue. [Guía de contribución](CONTRIBUTING.es.md).
 
+Si CueFloat te resulta útil, puedes [apoyar su desarrollo](https://picon.dev/es/support/) con un aporte voluntario.
+
 ## Licencia y marcas
 
 Copyright © 2026 Armando Picón ([@devpicon](https://picon.dev/)). CueFloat se ofrece bajo [AGPL-3.0](LICENSE). Para distribución propietaria, contacta a [DevPicon](https://picon.dev/) y solicita una licencia comercial por escrito. Consulta las [condiciones de licencia y atribución](NOTICE.md).
