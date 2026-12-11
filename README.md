@@ -6,11 +6,19 @@ CueFloat is a local teleprompter for macOS, built with Rust. Keep your notes nea
 
 ![Full-screen Google Meet test. CueFloat notes appear on the presenter’s Mac. The Meet preview and the guest’s phone show the shared desktop without the notes.](docs/images/cuefloat-hero-en.webp)
 
-[Download CueFloat 0.1.0 for Apple Silicon](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip) · [Release and SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [User guide](docs/guide-en.md)
+## Install with Homebrew on Apple Silicon
+
+```sh
+brew install --cask devpicon/tools/cuefloat
+```
+
+Alternatively, [download the ZIP](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip), unzip it, and move **CueFloat.app** to Applications.
+
+[Release and SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [User guide](docs/guide-en.md)
 
 ## Read your first script
 
-Unzip the download, move **CueFloat.app** to Applications, and open it. Click the editor and paste your script with **⌘V**. Keep the original document: CueFloat holds the script in memory for the session. Select text and press **⌘C** to copy it back.
+Open **CueFloat.app** from Applications. Click the editor and paste your script with **⌘V**. Keep the original document: CueFloat holds the script in memory for the session. Select text and press **⌘C** to copy it back.
 
 Drag the title bar to place the reader near your camera. Drag the lower-right corner to resize it. The upper-right arrow collapses the reader to one line and restores its previous size while keeping your place.
 

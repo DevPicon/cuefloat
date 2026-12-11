@@ -2,7 +2,19 @@
 
 [Español](guide-es.md) · [English](guide-en.md)
 
-O CueFloat 0.1.0 é um teleprompter para Macs com Apple Silicon. Abra o **CueFloat.app**. Se você tem o código-fonte, execute `cargo test --locked` e depois `./macos/package.sh` na raiz do projeto. Abra o app na pasta `dist/`. O [guia de compilação (em espanhol)](build-from-source.md) explica como preparar o Rust e as ferramentas do Xcode.
+O CueFloat 0.1.0 é um teleprompter para Macs com Apple Silicon.
+
+## Instalar com Homebrew em um Mac com Apple Silicon
+
+```sh
+brew install --cask devpicon/tools/cuefloat
+```
+
+Como alternativa, [baixe o ZIP](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip), descompacte-o e mova o **CueFloat.app** para Aplicativos.
+
+Abra o **CueFloat.app** em Aplicativos.
+
+Se você tem o código-fonte, execute `cargo test --locked` e depois `./macos/package.sh` na raiz do projeto. Abra o app na pasta `dist/`. O [guia de compilação (em espanhol)](build-from-source.md) explica como preparar o Rust e as ferramentas do Xcode.
 
 ## Cole o roteiro e comece a ler
 

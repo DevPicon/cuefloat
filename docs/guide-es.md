@@ -2,7 +2,19 @@
 
 [English](guide-en.md) · [Português do Brasil](guide-pt-BR.md)
 
-CueFloat 0.1.0 es un teleprompter para Mac con Apple Silicon. Abre **CueFloat.app**. Si partes del repositorio, sigue la [guía de compilación](build-from-source.md) para generar la app.
+CueFloat 0.1.0 es un teleprompter para Mac con Apple Silicon.
+
+## Instalar con Homebrew en un Mac con Apple Silicon
+
+```sh
+brew install --cask devpicon/tools/cuefloat
+```
+
+Como alternativa, [descarga el ZIP](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip), descomprímelo y mueve **CueFloat.app** a Aplicaciones.
+
+Abre **CueFloat.app** desde Aplicaciones.
+
+Si partes del repositorio, sigue la [guía de compilación](build-from-source.md) para generar la app.
 
 ## Pegar y leer
 

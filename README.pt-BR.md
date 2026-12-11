@@ -6,11 +6,19 @@ O CueFloat é um teleprompter local para macOS, desenvolvido em Rust. Leia suas 
 
 ![Teste de compartilhamento da tela inteira no Google Meet. O roteiro do CueFloat aparece no Mac do apresentador. A prévia do Meet e o celular do participante mostram a área de trabalho sem o roteiro.](docs/images/cuefloat-hero-pt-BR.webp)
 
-[Baixar o CueFloat 0.1.0 para Apple Silicon](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip) · [Versão e SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [Guia de uso](docs/guide-pt-BR.md)
+## Instalar com Homebrew em um Mac com Apple Silicon
+
+```sh
+brew install --cask devpicon/tools/cuefloat
+```
+
+Como alternativa, [baixe o ZIP](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip), descompacte-o e mova o **CueFloat.app** para Aplicativos.
+
+[Versão e SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [Guia de uso](docs/guide-pt-BR.md)
 
 ## Leia seu primeiro roteiro
 
-Descompacte o ZIP, mova **CueFloat.app** para Aplicativos e abra o app. Clique no editor e cole seu roteiro com **⌘V**. Guarde o documento original: o CueFloat mantém o texto na memória durante a sessão. Para copiar o texto de volta, selecione-o e pressione **⌘C**.
+Abra o **CueFloat.app** em Aplicativos. Clique no editor e cole seu roteiro com **⌘V**. Guarde o documento original: o CueFloat mantém o texto na memória durante a sessão. Para copiar o texto de volta, selecione-o e pressione **⌘C**.
 
 Arraste a barra de título para posicionar o leitor perto da câmera. Ajuste o tamanho pelo canto inferior direito. A seta no canto superior direito recolhe o leitor para uma linha e restaura o tamanho anterior, mantendo o ponto de leitura.
 

@@ -6,9 +6,17 @@ Teleprompter local para macOS, escrito en Rust. Lee tus notas cerca de la cámar
 
 ![Prueba de pantalla completa en Google Meet. El guion de CueFloat aparece en el Mac del presentador. La vista previa de Meet y el teléfono del invitado muestran el escritorio sin el guion.](docs/images/cuefloat-hero-es.webp)
 
-[Descargar CueFloat 0.1.0 para Apple Silicon](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip) · [Release y SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [Guía de uso](docs/guide-es.md)
+## Instalar con Homebrew en un Mac con Apple Silicon
 
-Descomprime el ZIP, mueve **CueFloat.app** a Aplicaciones y ábrela, haz clic en el área de texto y pega el guion con ⌘V. Para copiar, selecciona texto en el editor y pulsa ⌘C. El guion vive en memoria durante la sesión.
+```sh
+brew install --cask devpicon/tools/cuefloat
+```
+
+Como alternativa, [descarga el ZIP](https://github.com/DevPicon/cuefloat/releases/download/v0.1.0/CueFloat-0.1.0-macOS-arm64.zip), descomprímelo y mueve **CueFloat.app** a Aplicaciones.
+
+[Release y SHA-256](https://github.com/DevPicon/cuefloat/releases/tag/v0.1.0) · [Guía de uso](docs/guide-es.md)
+
+Abre **CueFloat.app** desde Aplicaciones. Haz clic en el área de texto y pega el guion con ⌘V. Para copiar, selecciona texto en el editor y pulsa ⌘C. El guion vive en memoria durante la sesión.
 
 Al pegar con ⌘V una selección que contiene una tabla HTML, CueFloat convierte la selección a Markdown editable, incluidos los párrafos que rodean la tabla.
 
