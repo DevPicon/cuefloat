@@ -392,6 +392,9 @@ impl Prompter {
                 .clicked()
             {
                 self.editing = false;
+                if !self.player.playing && self.player.at_end() {
+                    self.player.position = 0.0;
+                }
                 self.player.playing = !self.player.playing;
                 *elapsed = 0.0;
             }

@@ -2,10 +2,12 @@
 pub struct Playback {
     pub position: f32,
     pub playing: bool,
+    pub limit: f32,
 }
 
 impl Playback {
     pub fn advance(&mut self, elapsed: f32, speed: f32, limit: f32) {
+        self.limit = limit;
         if self.playing {
             self.position += elapsed * speed;
         }
@@ -13,6 +15,10 @@ impl Playback {
         if self.position >= limit {
             self.playing = false;
         }
+    }
+
+    pub fn at_end(&self) -> bool {
+        self.position >= self.limit
     }
 
     pub fn reset(&mut self) {
@@ -42,5 +48,17 @@ mod tests {
         assert!(!player.playing);
         player.reset();
         assert_eq!(player.position, 0.0);
+    }
+
+    #[test]
+    fn at_end_tracks_position_against_last_limit() {
+        let mut player = Playback::default();
+        player.playing = true;
+        player.advance(1.0, 10.0, 50.0);
+        assert!(!player.at_end());
+        player.advance(10.0, 10.0, 50.0);
+        assert!(player.at_end());
+        player.position = 0.0;
+        assert!(!player.at_end());
     }
 }
